@@ -1,0 +1,783 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام اختبار المحاسبة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css ">
+    <style>
+        :root {
+            --primary-color: #1e40af;
+            --secondary-color: #0ea5e9;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --light-bg: #f8fafc;
+            --dark-text: #1e293b;
+            --light-text: #f1f5f9;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family:  Segoe UI , Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: #1d36b0;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 64, 175, 0.3);
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+        }
+        
+        .btn-danger {
+            background-color: var(--danger-color);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-text);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .question-card {
+            background-color: #f0f9ff;
+            border-left: 4px solid var(--secondary-color);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .question-number {
+            background-color: var(--primary-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .timer {
+            background-color: #fee2e2;
+            color: var(--danger-color);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .answers-grid {
+            display: grid;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .answer-option {
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: #f8fafc;
+        }
+        
+        .answer-option:hover {
+            background-color: #e0f2fe;
+            border-color: var(--secondary-color);
+        }
+        
+        .answer-option.selected {
+            background-color: #dbeafe;
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .result-card {
+            text-align: center;
+        }
+        
+        .score-display {
+            font-size: 5rem;
+            font-weight: bold;
+            color: var(--success-color);
+            margin: 20px 0;
+        }
+        
+        .certificate {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 2px dashed var(--secondary-color);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .certificate h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .cert-details {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            font-size: 1.1rem;
+        }
+        
+        .cert-item {
+            background: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+            min-width: 140px;
+        }
+        
+        .cert-label {
+            font-size: 0.9rem;
+            color: #64748b;
+            display: block;
+        }
+        
+        .cert-value {
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: var(--primary-color);
+        }
+        
+        .mistakes-list {
+            text-align: right;
+            background-color: #fef2f2;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .mistake-item {
+            padding: 15px;
+            border-bottom: 1px solid #fee2e2;
+        }
+        
+        .mistake-item:last-child {
+            border-bottom: none;
+        }
+        
+        .mistake-question {
+            font-weight: bold;
+            color: var(--danger-color);
+        }
+        
+        .mistake-answer {
+            color: var(--success-color);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 30px;
+        }
+        
+        .footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .score-display {
+                font-size: 3rem;
+            }
+            
+            .answers-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cert-details {
+                gap: 15px;
+            }
+            
+            .cert-item {
+                min-width: 120px;
+                padding: 10px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-calculator"></i> نظام اختبار المحاسبة</h1>
+            <p>ابدأ اختبارك الآن وحقق من معرفتك</p>
+        </div>
+
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="card">
+            <div class="form-group">
+                <label for="user-name"><i class="fas fa-user"></i> الاسم الكامل</label>
+                <input type="text" id="user-name" class="form-control" placeholder="أدخل اسمك الكامل">
+            </div>
+            
+            <div class="form-group">
+                <label for="user-phone"><i class="fas fa-phone"></i> رقم الهاتف</label>
+                <input type="tel" id="user-phone" class="form-control" placeholder="مثال: 01112345678">
+            </div>
+            
+            <div class="form-group">
+                <button id="start-exam-btn" class="btn btn-success">
+                    <i class="fas fa-play-circle"></i> ابدأ اختبار المحاسبة
+                </button>
+            </div>
+        </div>
+
+        <!-- Exam Screen -->
+        <div id="exam-screen" class="card hidden">
+            <div class="header">
+                <div class="timer">
+                    <i class="fas fa-clock"></i> <span id="timer">25:00</span>
+                </div>
+            </div>
+            
+            <div id="question-container">
+                <!-- Questions will be loaded here dynamically -->
+            </div>
+            
+            <div class="form-group">
+                <button id="prev-btn" class="btn btn-secondary" style="float: left;">
+                    <i class="fas fa-arrow-right"></i> السابق
+                </button>
+                <button id="next-btn" class="btn btn-success" style="float: right;">
+                    التالي <i class="fas fa-arrow-left"></i>
+                </button>
+                <button id="finish-btn" class="btn btn-danger" style="display: none; float: right;">
+                    إنهاء الاختبار
+                </button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="card hidden result-card">
+            <h2><i class="fas fa-trophy"></i> نتائج اختبار المحاسبة</h2>
+            
+            <div class="score-display" id="score-display">0%</div>
+            
+            <p id="score-message">لقد أجبت على <span id="correct-count">0</span> من أصل <span id="total-questions">11</span> أسئلة بشكل صحيح</p>
+            
+            <div class="certificate">
+                <h2><i class="fas fa-certificate"></i> شهادة الإتمام</h2>
+                <p id="cert-user-name">------</p>
+                <div class="cert-details">
+                    <div class="cert-item">
+                        <span class="cert-label">نسبة النجاح</span>
+                        <div class="cert-value" id="cert-score">0%</div>
+                    </div>
+                    <div class="cert-item">
+                        <span class="cert-label">الإجابات الصحيحة</span>
+                        <div class="cert-value" id="cert-correct">0</div>
+                    </div>
+                    <div class="cert-item">
+                        <span class="cert-label">الإجابات الخاطئة</span>
+                        <div class="cert-value" id="cert-wrong">0</div>
+                    </div>
+                </div>
+                <p id="cert-date">التاريخ: ------</p>
+                <p>هذا يثبت أن الطالب قد أتم اختبار المحاسبة بنجاح.</p>
+            </div>
+            
+            <div id="mistakes-section" class="mistakes-list hidden">
+                <h3><i class="fas fa-times-circle"></i> مراجعة الأخطاء</h3>
+                <div id="mistakes-list"></div>
+            </div>
+            
+            <button id="restart-btn" class="btn btn-success">
+                <i class="fas fa-redo"></i> ابدأ اختبار جديد
+            </button>
+        </div>
+
+        <div class="footer">
+            <p>© 2025 جميع الحقوق محفوظة</p>
+            <p>المطور: 
+𝒁𝒂𝒊𝒅 𝑬𝒔𝒔𝒂𝒎 ⁽♡⁾</p>
+            <p>الإشراف: Karim Agnaby</p>
+            <p>
+                <a href="mailto:ziedessam31@gmail.com">
+                    <i class="fas fa-envelope"></i> ziedessam31@gmail.com
+                </a> | 
+                <a href="https://wa.me/201117855874 " target="_blank">
+                    <i class="fab fa-whatsapp"></i> التواصل مع المطور
+                </a> | 
+                <a href="https://chat.whatsapp.com/FlJUjowzS1JLopr4u8AbeX?mode=wwt" target="_blank">
+                    <i class="fab fa-whatsapp"></i> 𝙎𝙮𝙨𝙩𝙚𝙢𝙨 𝙂𝙧𝙤𝙪𝙥 𝙇𝙚𝙫𝙚𝙡 1 🎓📍
+                </a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // === الأسئلة الجديدة في المحاسبة ===
+        const examQuestions = [
+            {
+                question: "في القيد المزدوج، الطرف الدائن هو",
+                correctAnswer: "ج. العاطي",
+                options: [
+                    "أ. الأخذ",
+                    "ب. المستلم",
+                    "ج. العاطي",
+                    "د. المالك"
+                ]
+            },
+            {
+                question: "الحسابات الشخصية تخص",
+                correctAnswer: "ب. الأشخاص والشركات",
+                options: [
+                    "أ. الأصول الثابتة فقط",
+                    "ب. الأشخاص والشركات",
+                    "ج. المصروفات والإيرادات",
+                    "د. النقدية والبنك فقط"
+                ]
+            },
+            {
+                question: "الحسابات الحقيقية تخص",
+                correctAnswer: "ج. الأصول المملوكة للمنشأة",
+                options: [
+                    "أ. المصروفات فقط",
+                    "ب. الأشخاص فقط",
+                    "ج. الأصول المملوكة للمنشأة",
+                    "د. الإيرادات"
+                ]
+            },
+            {
+                question: "الحسابات الاسمية تشمل",
+                correctAnswer: "أ. المصروفات والإيرادات",
+                options: [
+                    "أ. المصروفات والإيرادات",
+                    "ب. النقدية والمخزون",
+                    "ج. الدائنين والمدينين",
+                    "د. رأس المال"
+                ]
+            },
+            {
+                question: "المصروفات دائما",
+                correctAnswer: "ب. مدينة لأنها تأخذ",
+                options: [
+                    "أ. دائنة لأنها تعطى",
+                    "ب. مدينة لأنها تأخذ",
+                    "ج. محايدة",
+                    "د. تظهر في الخصوم"
+                ]
+            },
+            {
+                question: "الإيرادات دائمًا",
+                correctAnswer: "ب. دائنة لأنها تعطى",
+                options: [
+                    "أ. مدينة لأنها تأخذ",
+                    "ب. دائنة لأنها تعطى",
+                    "ج. محايدة",
+                    "د. تظهر ضمن الأصول"
+                ]
+            },
+            {
+                question: "إذا اشترت المنشأة بضاعة نقدًا",
+                correctAnswer: "ب. البضاعة مدين، الخزينة دائن",
+                options: [
+                    "أ. الخزينة مدين، البضاعة دائن",
+                    "ب. البضاعة مدين، الخزينة دائن",
+                    "ج. البضاعة دائن، المورد مدين",
+                    "د. المبيعات مدين، الخزينة دائن"
+                ]
+            },
+            {
+                question: "إذا باعت المنشأة بضاعة نقدًا",
+                correctAnswer: "أ. الخزينة مدين، البضاعة دائن",
+                options: [
+                    "أ. الخزينة مدين، البضاعة دائن",
+                    "ب. البضاعة مدين، الخزينة دائن",
+                    "ج. المورد مدين، الخزينة دائن",
+                    "د. الخزينة مدين، المبيعات دائن"
+                ]
+            },
+            {
+                question: "دفتر اليومية يستخدم في",
+                correctAnswer: "ب. تسجيل العمليات المالية حسب تاريخ حدوثها",
+                options: [
+                    "أ. إعداد القوائم المالية",
+                    "ب. تسجيل العمليات المالية حسب تاريخ حدوثها",
+                    "ج. ترحيل الحسابات لدفتر الأستاذ",
+                    "د. استخراج ميزان المراجعة"
+                ]
+            },
+            {
+                question: "دفتر اليومية البسيط يحتوي على",
+                correctAnswer: "ب. قيد واحد من حساب إلى حساب",
+                options: [
+                    "أ. أكثر من مدين وأكثر من دائن",
+                    "ب. قيد واحد من حساب إلى حساب",
+                    "ج. لا يحتوي على قيود",
+                    "د. يستخدم للمراجعة فقط"
+                ]
+            },
+            {
+                question: "توازن المعادلة المحاسبية يعني أن",
+                correctAnswer: "ب. الأصول = الخصوم + حقوق الملكية",
+                options: [
+                    "أ. الأصول دائما أكبر من الخصوم",
+                    "ب. الأصول = الخصوم + حقوق الملكية",
+                    "ج. الأصول = حقوق الملكية فقط",
+                    "د. الخصوم = الأصول فقط"
+                ]
+            }
+        ];
+
+        // === State Management ===
+        let currentScreen = "welcome";
+        let userData = { name: "", phone: "" };
+        let examData = {
+            currentQuestion: 0,
+            answers: new Array(examQuestions.length).fill(null),
+            timeLeft: 1500, // ⏱️ 25 دقيقة = 1500 ثانية
+            isTimerRunning: false
+        };
+
+        let timerInterval;
+
+        // === DOM Elements ===
+        const welcomeScreen = document.getElementById("welcome-screen");
+        const examScreen = document.getElementById("exam-screen");
+        const resultScreen = document.getElementById("result-screen");
+        const startExamBtn = document.getElementById("start-exam-btn");
+
+        // === Timer ===
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if (examData.timeLeft > 0) {
+                    examData.timeLeft--;
+                    updateTimerDisplay();
+                } else {
+                    finishExam();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(examData.timeLeft / 60);
+            const seconds = examData.timeLeft % 60;
+            document.getElementById("timer").textContent = `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
+        }
+
+        // === Navigation ===
+        function showScreen(screenName) {
+            currentScreen = screenName;
+            welcomeScreen.classList.add("hidden");
+            examScreen.classList.add("hidden");
+            resultScreen.classList.add("hidden");
+            
+            if (screenName === "exam") examScreen.classList.remove("hidden");
+            else if (screenName === "result") resultScreen.classList.remove("hidden");
+            else welcomeScreen.classList.remove("hidden");
+        }
+
+        function startExam() {
+            const name = document.getElementById("user-name").value.trim();
+            const phone = document.getElementById("user-phone").value.trim();
+            if (!name || !phone) {
+                alert("يرجى إدخال الاسم ورقم الهاتف");
+                return;
+            }
+            userData = { name, phone };
+            examData = {
+                currentQuestion: 0,
+                answers: new Array(examQuestions.length).fill(null),
+                timeLeft: 1500,
+                isTimerRunning: true
+            };
+            showScreen("exam");
+            loadQuestion();
+            startTimer();
+        }
+
+        function loadQuestion() {
+            const currentQ = examQuestions[examData.currentQuestion];
+            const questionContainer = document.getElementById("question-container");
+            questionContainer.innerHTML = `
+                <div class="question-card">
+                    <div class="question-number">${examData.currentQuestion + 1}</div>
+                    <h3>${currentQ.question}</h3>
+                </div>
+                <div class="answers-grid" id="answers-grid"></div>
+            `;
+            
+            const answersGrid = document.getElementById("answers-grid");
+            currentQ.options.forEach(option => {
+                const el = document.createElement("div");
+                el.className = "answer-option";
+                el.textContent = option;
+                el.addEventListener("click", () => selectAnswer(option));
+                answersGrid.appendChild(el);
+            });
+            updateNavigationButtons();
+        }
+
+        function selectAnswer(answer) {
+            examData.answers[examData.currentQuestion] = answer;
+            document.querySelectorAll(".answer-option").forEach(opt => opt.classList.remove("selected"));
+            event.target.classList.add("selected");
+        }
+
+        function nextQuestion() {
+            if (examData.currentQuestion < examQuestions.length - 1) {
+                examData.currentQuestion++;
+                loadQuestion();
+            }
+        }
+
+        function prevQuestion() {
+            if (examData.currentQuestion > 0) {
+                examData.currentQuestion--;
+                loadQuestion();
+            }
+        }
+
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById("prev-btn");
+            const nextBtn = document.getElementById("next-btn");
+            const finishBtn = document.getElementById("finish-btn");
+            
+            prevBtn.disabled = examData.currentQuestion === 0;
+            if (examData.currentQuestion < examQuestions.length - 1) {
+                nextBtn.style.display = "inline-block";
+                finishBtn.style.display = "none";
+            } else {
+                nextBtn.style.display = "none";
+                finishBtn.style.display = "inline-block";
+            }
+        }
+
+        function finishExam() {
+            if (timerInterval) clearInterval(timerInterval);
+            showScreen("result");
+            showResults();
+        }
+
+        function showResults() {
+            const correct = examQuestions.reduce((count, q, i) => 
+                examData.answers[i] === q.correctAnswer ? count + 1 : count, 0
+            );
+            const total = examQuestions.length;
+            const wrong = total - correct;
+            const score = Math.round((correct / total) * 100);
+            
+            // تحديث النتائج العامة
+            document.getElementById("score-display").textContent = `${score}%`;
+            document.getElementById("correct-count").textContent = correct;
+            document.getElementById("total-questions").textContent = total;
+            
+            // تحديث شهادة الإتمام
+            document.getElementById("cert-user-name").textContent = userData.name || "------";
+            document.getElementById("cert-score").textContent = `${score}%`;
+            document.getElementById("cert-correct").textContent = correct;
+            document.getElementById("cert-wrong").textContent = wrong;
+            document.getElementById("cert-date").textContent = `التاريخ: ${new Date().toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" })}`;
+            
+            // عرض الأخطاء إن وجدت
+            const mistakes = examQuestions
+                .map((q, i) => ({ question: q.question, user: examData.answers[i], correct: q.correctAnswer }))
+                .filter(m => m.user !== m.correct);
+            
+            const mistakesSection = document.getElementById("mistakes-section");
+            const mistakesList = document.getElementById("mistakes-list");
+            
+            if (mistakes.length > 0) {
+                mistakesSection.classList.remove("hidden");
+                mistakesList.innerHTML = mistakes.map(m => `
+                    <div class="mistake-item">
+                        <div class="mistake-question">${m.question}</div>
+                        <div><span class="mistake-answer">إجابتك: ${m.user || "لم تجب"}</span></div>
+                        <div><span class="mistake-answer">الإجابة الصحيحة: ${m.correct}</span></div>
+                    </div>
+                `).join("");
+            } else {
+                mistakesSection.classList.add("hidden");
+            }
+
+            // === إرسال النتيجة إلى Telegram (عند الضغط على "إنهاء الاختبار") ===
+            // ضع التوكن والـ chat_id هنا بين علامات الاقتباس
+            const BOT_TOKEN = "
+7632357169:AAFjCgcPCrXm1nLkDhYya4IRwYFnmi56bcQ"; // مثال: "7632357169:AAFjCgcPCrXm1nLkDhYya4IRwYFnmi56bcQ"
+            const CHAT_ID = "
+6253893709";   // مثال: "6253893709"
+
+            // نكوّن رسالة بشكل مرتب (الشكل رقم 2 مع فصل اسم المطور)
+            const lines = [
+                "━━━━━━━━━━━━━━━",
+                "🎯 *نتيجة اختبار المحاسبة* 🎯",
+                "━━━━━━━━━━━━━━━",
+                `👤 الاسم: ${escapeMarkdown(userData.name)}`,
+                `📱 الهاتف: ${escapeMarkdown(userData.phone)}`,
+                "━━━━━━━━━━━━━━━",
+                `✅ صحيحة: ${correct}`,
+                `❌ خاطئة: ${wrong}`,
+                `📈 النسبة: ${score}%`,
+                "━━━━━━━━━━━━━━━",
+                "👨‍💻 المطوّر: 𝒁𝒂𝒊𝒅 𝑬𝒔𝒔𝒂𝒎 ⁽♡⁾"
+            ];
+            const message = lines.join("\n");
+
+            // إذا كانت حقول التوكن أو الشات آيد فارغة، لا نحاول الإرسال
+            if (BOT_TOKEN.trim() && CHAT_ID.trim()) {
+                fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        chat_id: CHAT_ID,
+                        text: message,
+                        parse_mode: "Markdown"
+                    })
+                })
+                .then(res => res.json())
+                .then(data => console.log("تم إرسال النتيجة إلى التليجرام:", data))
+                .catch(err => console.error("خطأ في الإرسال:", err));
+            } else {
+                console.log("BOT_TOKEN أو CHAT_ID فارغان — لم يتم إرسال الرسالة إلى التليجرام.");
+            }
+        }
+
+        // مساعدة: تهرب محارف Markdown الأساسية
+        function escapeMarkdown(text) {
+            if (!text) return "";
+            return String(text).replace(/([_*[\]()~`>#+\-=|{}.!\\])/g, "\\$1");
+        }
+
+        function resetExam() {
+            document.getElementById("user-name").value = "";
+            document.getElementById("user-phone").value = "";
+            examData = {
+                currentQuestion: 0,
+                answers: new Array(examQuestions.length).fill(null),
+                timeLeft: 1500,
+                isTimerRunning: false
+            };
+            showScreen("welcome");
+        }
+
+        // === Event Listeners ===
+        startExamBtn.addEventListener("click", startExam);
+        document.getElementById("prev-btn").addEventListener("click", prevQuestion);
+        document.getElementById("next-btn").addEventListener("click", nextQuestion);
+        document.getElementById("finish-btn").addEventListener("click", finishExam);
+        document.getElementById("restart-btn").addEventListener("click", resetExam);
+
+        // Initialize
+        updateTimerDisplay();
+    </script>
+</body>
+      </html>
+  
